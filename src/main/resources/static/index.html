@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevFlow — Pipeline Automation</title>
+  <meta name="description" content="DevFlow is a workflow automation dashboard for tracking software deployment pipelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  ROLE SELECTION SCREEN                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="role-screen">
+    <div class="role-bg-glow"></div>
+    <div class="role-container">
+      <div class="role-header">
+        <div class="logo-mark">⚡</div>
+        <h1 class="brand-title">DevFlow</h1>
+        <p class="brand-subtitle">Deployment Pipeline Automation</p>
+      </div>
+
+      <div class="role-card">
+        <h2>Welcome! Who are you?</h2>
+        <p class="role-hint">Choose your role to access the dashboard</p>
+
+        <div class="name-field">
+          <label for="user-name">Your Name</label>
+          <input type="text" id="user-name" placeholder="e.g. Deivanai" autocomplete="off" />
+        </div>
+
+        <div class="role-options">
+
+          <button class="role-btn" id="btn-admin" onclick="selectRole('ADMIN')">
+            <span class="role-icon">👑</span>
+            <div class="role-info">
+              <strong>Admin</strong>
+              <span>Full access · Create · Delete · Approve</span>
+            </div>
+            <span class="role-badge admin-badge">ADMIN</span>
+          </button>
+
+          <button class="role-btn" id="btn-developer" onclick="selectRole('DEVELOPER')">
+            <span class="role-icon">💻</span>
+            <div class="role-info">
+              <strong>Developer</strong>
+              <span>Add stages · Update status</span>
+            </div>
+            <span class="role-badge dev-badge">DEV</span>
+          </button>
+
+          <button class="role-btn" id="btn-viewer" onclick="selectRole('VIEWER')">
+            <span class="role-icon">👁️</span>
+            <div class="role-info">
+              <strong>Viewer</strong>
+              <span>Read-only · View pipelines</span>
+            </div>
+            <span class="role-badge viewer-badge">VIEWER</span>
+          </button>
+
+        </div>
+      </div>
+
+      <p class="role-footer">
+        🔒 RBAC enforced — permissions are tied to your role
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MAIN APP SCREEN                               -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="app-screen" class="hidden">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="back-btn hidden" id="back-btn" onclick="showDashboard()">← Back</button>
+        <div class="logo-small">⚡ <span>DevFlow</span></div>
+      </div>
+      <div class="header-right">
+        <div class="user-pill">
+          <span id="header-avatar">D</span>
+          <span id="header-name">User</span>
+          <span id="header-role-badge" class="role-badge-small">ROLE</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard-view">
+      <div class="view-header">
+        <div>
+          <h2 id="dashboard-greeting">Good morning 👋</h2>
+          <p class="view-subtitle">All active deployment projects</p>
+        </div>
+        <button class="btn-primary" id="create-project-btn" onclick="openModal('create-project-modal')">
+          + New Project
+        </button>
+      </div>
+
+      <div id="projects-grid" class="projects-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- PIPELINE VIEW -->
+    <div id="pipeline-view" class="hidden">
+      <div class="view-header">
+        <div>
+          <h2 id="pipeline-title">Project Pipeline</h2>
+          <p class="view-subtitle" id="pipeline-owner">Owner: —</p>
+        </div>
+        <div class="pipeline-actions">
+          <button class="btn-danger" id="delete-project-btn" onclick="confirmDeleteProject()">
+            🗑 Delete Project
+          </button>
+          <button class="btn-primary" id="add-stage-btn" onclick="openModal('add-stage-modal')">
+            + Add Stage
+          </button>
+        </div>
+      </div>
+
+      <div id="pipeline-empty" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <p>No stages yet. Add the first stage to begin the pipeline.</p>
+      </div>
+
+      <div id="stages-pipeline" class="stages-pipeline">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL: Create Project                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="create-project-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🚀 Create New Project</h3>
+        <button class="modal-close" onclick="closeModal('create-project-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Project Name</label>
+        <input type="text" id="new-project-name" placeholder="e.g. Payment Gateway v2" />
+        <label>Owner / Team</label>
+        <input type="text" id="new-project-owner" placeholder="e.g. Team Alpha" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('create-project-modal')">Cancel</button>
+        <button class="btn-primary" onclick="createProject()">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL: Add Stage                              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="add-stage-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>➕ Add Deployment Stage</h3>
+        <button class="modal-close" onclick="closeModal('add-stage-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Stage Name</label>
+        <input type="text" id="new-stage-name" placeholder="e.g. Build & Compile, Unit Tests, Deploy to Prod" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('add-stage-modal')">Cancel</button>
+        <button class="btn-primary" onclick="addStage()">Add Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL: Update Stage Status                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="update-status-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔄 Update Stage Status</h3>
+        <button class="modal-close" onclick="closeModal('update-status-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Select New Status</label>
+        <input type="hidden" id="update-stage-id" />
+        <div class="status-options">
+          <button class="status-opt pending"     onclick="selectStatus('PENDING')">⏳ PENDING</button>
+          <button class="status-opt in-progress" onclick="selectStatus('IN_PROGRESS')">🔄 IN PROGRESS</button>
+          <button class="status-opt success"     onclick="selectStatus('SUCCESS')">✅ SUCCESS</button>
+          <button class="status-opt failed"      onclick="selectStatus('FAILED')">❌ FAILED</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('update-status-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODAL: Confirm Delete                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>⚠️ Confirm Delete</h3>
+        <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
+        <button class="btn-danger" id="confirm-action-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  TOAST NOTIFICATIONS                           -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
