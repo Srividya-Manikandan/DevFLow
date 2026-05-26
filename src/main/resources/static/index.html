@@ -43,13 +43,31 @@
             <span class="role-badge admin-badge">ADMIN</span>
           </button>
 
-          <button class="role-btn" id="btn-developer" onclick="selectRole('DEVELOPER')">
-            <span class="role-icon">💻</span>
+          <button class="role-btn" id="btn-builder" onclick="selectRole('BUILDER')">
+            <span class="role-icon">🛠️</span>
             <div class="role-info">
-              <strong>Developer</strong>
-              <span>Add stages · Update status</span>
+              <strong>Builder</strong>
+              <span>Add stages · Run builds & compile</span>
             </div>
-            <span class="role-badge dev-badge">DEV</span>
+            <span class="role-badge builder-badge">BUILDER</span>
+          </button>
+
+          <button class="role-btn" id="btn-tester" onclick="selectRole('TESTER')">
+            <span class="role-icon">🧪</span>
+            <div class="role-info">
+              <strong>Tester</strong>
+              <span>Run test suites · Update status</span>
+            </div>
+            <span class="role-badge tester-badge">TESTER</span>
+          </button>
+
+          <button class="role-btn" id="btn-qa" onclick="selectRole('QA')">
+            <span class="role-icon">🔍</span>
+            <div class="role-info">
+              <strong>QA Auditor</strong>
+              <span>Review test logs · Sign-off/Approve</span>
+            </div>
+            <span class="role-badge qa-badge">QA</span>
           </button>
 
           <button class="role-btn" id="btn-viewer" onclick="selectRole('VIEWER')">

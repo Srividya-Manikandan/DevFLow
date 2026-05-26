@@ -31,7 +31,9 @@
   --text-muted:    #475569;
 
   --admin-color:   #f97316;
-  --dev-color:     #6366f1;
+  --builder-color: #38bdf8;
+  --tester-color:  #10b981;
+  --qa-color:      #a855f7;
   --viewer-color:  #64748b;
 
   --radius-sm:  8px;
@@ -224,9 +226,11 @@ body {
   border-radius: 100px;
 }
 
-.admin-badge   { background: rgba(249,115,22,0.2);  color: #fb923c; }
-.dev-badge     { background: rgba(99,102,241,0.2);   color: #818cf8; }
-.viewer-badge  { background: rgba(100,116,139,0.2);  color: #94a3b8; }
+.admin-badge    { background: rgba(249,115,22,0.2);   color: #fb923c; }
+.builder-badge  { background: rgba(56,189,248,0.2);   color: #38bdf8; }
+.tester-badge   { background: rgba(16,185,129,0.2);  color: #34d399; }
+.qa-badge       { background: rgba(168,85,247,0.2);  color: #c084fc; }
+.viewer-badge   { background: rgba(100,116,139,0.2);  color: #94a3b8; }
 
 .role-footer {
   font-size: 0.8rem;

@@ -25,12 +25,28 @@ const PERMISSIONS = {
     approveStage:   true,
     deleteStage:    true,
   },
-  DEVELOPER: {
+  BUILDER: {
     createProject:  false,
     deleteProject:  false,
     addStage:       true,
     updateStatus:   true,
     approveStage:   false,
+    deleteStage:    false,
+  },
+  TESTER: {
+    createProject:  false,
+    deleteProject:  false,
+    addStage:       false,
+    updateStatus:   true,
+    approveStage:   false,
+    deleteStage:    false,
+  },
+  QA: {
+    createProject:  false,
+    deleteProject:  false,
+    addStage:       false,
+    updateStatus:   false,
+    approveStage:   true,
     deleteStage:    false,
   },
   VIEWER: {
@@ -130,7 +146,9 @@ function selectRole(role) {
   roleBadge.textContent = role;
   roleBadge.className = 'role-badge-small';
   if (role === 'ADMIN')     roleBadge.classList.add('admin-badge');
-  if (role === 'DEVELOPER') roleBadge.classList.add('dev-badge');
+  if (role === 'BUILDER')   roleBadge.classList.add('builder-badge');
+  if (role === 'TESTER')    roleBadge.classList.add('tester-badge');
+  if (role === 'QA')        roleBadge.classList.add('qa-badge');
   if (role === 'VIEWER')    roleBadge.classList.add('viewer-badge');
 
   // Greeting
